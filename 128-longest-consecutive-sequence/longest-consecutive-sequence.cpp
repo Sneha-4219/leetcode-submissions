@@ -6,12 +6,10 @@ public:
 
         for(int num : seen) {
             if(seen.find(num - 1) == seen.end()) {
-                int start = num;
                 int length = 1;
 
-                while(seen.find(start + 1) != seen.end()) {
+                while(seen.find(num + length) != seen.end()) {
                     length++;
-                    start++;
                 }
                 maxLength = max(maxLength, length);
             }
